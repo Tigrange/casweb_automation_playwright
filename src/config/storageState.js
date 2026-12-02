@@ -14,9 +14,19 @@
 // always agree on the file name.
 
 import path from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 
 const STORAGE_ROOT = path.resolve(process.cwd(), 'tests', 'support', 'storageState');
+
+/**
+ * Ensure the storage-state folder exists. The folder is git-ignored (session
+ * cookies must never be committed) and Node's `writeFile` does not create
+ * parent directories, so a fresh clone would fail to save the session with
+ * ENOENT. Call this right before writing a storage-state file (idempotent).
+ */
+export function ensureStorageStateDir() {
+  mkdirSync(STORAGE_ROOT, { recursive: true });
+}
 
 /**
  * @param {string} envName  e.g. 'prod'

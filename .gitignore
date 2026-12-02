@@ -20,3 +20,6 @@ node_modules/
 
 # Freshly registered players (contains generated credentials)
 /tests/support/players/*.json
+
+# Player credential archives (never commit)
+/tests/support/*.zip

@@ -32,7 +32,7 @@ import { test, expect } from '@playwright/test';
 import { writeFile, readFile, rm } from 'node:fs/promises';
 import { PARTNERS } from '#src/config/partners.js';
 import { getLoginPopup } from '#src/factories/loginRegistry.js';
-import { storageStatePath } from '#src/config/storageState.js';
+import { storageStatePath, ensureStorageStateDir } from '#src/config/storageState.js';
 import { playerPath } from '#src/config/players.js';
 // import { registerPlayer } from '#src/api/registerApi.js'; // registration disabled (see note above)
 import { LOGGED_IN_MARKERS } from '#src/config/authMarkers.js';
@@ -129,6 +129,7 @@ export function defineAuthSetup(device) {
             const host = new URL(origin.origin).hostname;
             return host === firstPartyHost || host.endsWith(`.${firstPartyHost}`);
           });
+          ensureStorageStateDir();
           await writeFile(
             storageStatePath(envName, partner.id, device),
             JSON.stringify(state, null, 2),

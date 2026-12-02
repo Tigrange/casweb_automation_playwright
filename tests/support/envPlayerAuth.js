@@ -20,7 +20,7 @@
 
 import { writeFile } from 'node:fs/promises';
 import { PARTNERS } from '#src/config/partners.js';
-import { storageStatePath } from '#src/config/storageState.js';
+import { storageStatePath, ensureStorageStateDir } from '#src/config/storageState.js';
 import { resolveRuntimeConfig } from '#src/config/index.js';
 import { domainCandidates } from '#src/utils/domain.js';
 
@@ -275,6 +275,7 @@ async function loginOnDomain({ browser, partnerId, envName, device, username, pa
     // Cookies are all the lobby tests need. `context.cookies()` is fast; the
     // full `storageState()` can take several seconds and races with teardown.
     const cookies = await context.cookies();
+    ensureStorageStateDir();
     await writeFile(
       storageStatePath(envName, partnerId, device, 'envplayer'),
       JSON.stringify({ cookies, origins: [] }, null, 2),
